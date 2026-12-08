@@ -1,7 +1,7 @@
 # QuantumLab v2 — Numerical verification of stationary and time-dependent quantum mechanics
 
 ## Abstract
-This computational study extends a one-dimensional finite-difference eigensolver with grid-refinement analysis, a dense matrix cross-check, double-well energy splitting, discrete observables and Crank–Nicolson time evolution. Analytical reference solutions establish numerical accuracy without requiring experimental data. The box convergence slope is 1.9993, consistent with second-order discretization. A displaced harmonic ground-state packet reproduces the analytical mean position with maximum absolute error 0.00331 over six scaled time units. Thirteen automated tests passed in the development environment. The study is a reproducible numerical benchmark, not a claim of new physical discovery.
+This computational study extends a one-dimensional finite-difference eigensolver with grid-refinement analysis, a dense matrix cross-check, double-well energy splitting, discrete observables and Crank–Nicolson time evolution. Analytical reference solutions establish numerical accuracy without requiring experimental data. The box convergence slope is 1.9993, consistent with second-order discretization. A displaced harmonic ground-state packet reproduces the analytical mean position with maximum absolute error 0.00331 over six scaled time units. Thirteen automated tests passed in both the development and local Windows environments; the original GitHub CI run also succeeded. The study is a reproducible numerical benchmark, not a claim of new physical discovery.
 
 ## 1. Research questions
 1. Does the energy discretization error scale quadratically with grid spacing?
@@ -25,8 +25,8 @@ For dynamics, i dψ/dt = Hψ. Crank–Nicolson uses (I+i dt H/2)ψ_next = (I-i d
 | Maximum box relative energy error, N=800 | 0.002051% |
 | Double-well gap, d=2 | 0.0903347 |
 | Double-well gap, d=2.5 | 0.00333582 |
-| Largest norm drift | 1.58e-14 |
-| Largest discrete energy drift | 1.07e-14 |
+| Largest norm drift | 1.37668e-14 |
+| Largest discrete energy drift | 8.88178e-15 |
 | Maximum mean position error | 0.00330655 |
 | Ground-state uncertainty product | 0.49997785 |
 
@@ -38,8 +38,10 @@ The convergence slope confirms expected finite-difference behavior for the chose
 Finite domains, mesh spacing and time step affect accuracy. No spatial/time convergence sweep for dynamics is claimed. The model assumes one particle, one dimension, static real potentials and no environmental coupling. No experimental comparison, many-body physics or quantitative real-material prediction is included. The original analytical rectangular-barrier scattering calculator remains distinct from the finite-domain propagation study. A future study could add time-step refinement, independent domain refinement and wave-packet scattering against analytical transmission.
 
 ## 5. Reproduction
-Run `python -m pytest -q` and `python benchmark_v2.py` after installing requirements. Generated CSVs, JSON and figure are in examples/. Development run: Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0; thirteen tests passed. User-side v2 verification and remote CI remain pending. No cloud deployment is necessary.
+Run `python -m pytest -q` and `python benchmark_v2.py` after installing requirements. Generated CSVs, JSON and figure are in examples/. Development run: Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0; thirteen tests passed. Windows reproduction: Python 3.14.0, NumPy 2.5.5, SciPy 1.18.1; all 13 tests passed in 30.07 seconds. The results table uses the committed Windows benchmark (examples/metrics_v2.json). The [original GitHub Actions run](https://github.com/TheABZ/quantumlab/actions/runs/46343248613) succeeded. No cloud deployment is necessary.
 
 ## References for further study
 - D. J. Griffiths and D. F. Schroeter, Introduction to Quantum Mechanics, 3rd ed., Cambridge University Press, 2018.
 - J. Crank and P. Nicolson, A practical method for numerical evaluation of solutions of partial differential equations of the heat-conduction type, Proceedings of the Cambridge Philosophical Society 43 (1947), 50–67.
+
+- R. J. LeVeque, *Finite Difference Methods for Ordinary and Partial Differential Equations*, SIAM, 2007. https://doi.org/10.1137/1.9780898717839
